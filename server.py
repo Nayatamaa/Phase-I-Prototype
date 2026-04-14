@@ -7,7 +7,7 @@ import os
 app = FastAPI()
 
 @app.post("/generate-url")
-def generate_url(body: dict):
+async def generate_url(body: dict):
     icp = body.get("icp_description", "")
     result = subprocess.run(
         ["npx", "playwright", "test", "evaboot.spec.ts", "--project=chromium"],
